@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园智能导航 · 地理空间智能实践</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <div class="brand-title">校园智能导航</div>
+        <div class="brand-sub">AAU Campus Map · 大模型 + GIS 空间分析</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge" id="engineBadge">本地智能引擎</span>
+      <button class="icon-btn" id="btnBasemap" title="切换底图">底图</button>
+      <button class="icon-btn" id="btnReset" title="重置视图">重置</button>
+    </div>
+  </header>
+
+  <!-- 左侧自然语言交互面板 -->
+  <aside class="panel">
+    <div class="panel-head">
+      <div class="panel-title">自然语言空间查询</div>
+      <div class="panel-desc">用一句话提问，自动识别意图并执行 GIS 空间分析</div>
+    </div>
+
+    <div class="chat" id="chat"></div>
+
+    <form class="ask-box" id="askForm">
+      <input id="askInput" type="text" autocomplete="off"
+             placeholder="试试：图书馆附近600米有几个食堂？">
+      <button type="submit" class="ask-btn">提问</button>
+    </form>
+
+    <div class="examples">
+      <div class="examples-label">示例问题（点击即问）</div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-title">POI 分类图例</div>
+      <div class="legend-grid" id="legendGrid"></div>
+      <div class="legend-foot">共 <b id="poiCount">84</b> 条 POI · 坐标系 WGS84</div>
+    </div>
+  </aside>
+
+  <!-- 地图区 -->
+  <main class="map-wrap">
+    <div id="map"></div>
+    <div class="map-overlay" id="resultCard"></div>
+    <div class="map-hint">滚轮缩放 · 拖动平移 · 点击标记查看详情</div>
+  </main>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script src="data/poi_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
